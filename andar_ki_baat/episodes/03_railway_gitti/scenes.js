@@ -119,7 +119,7 @@
       s += `<path d="M540,${720} L540,${880}" stroke="${C.red}" stroke-width="22"/><path d="M490,${850} L540,${920} L590,${850}Z" fill="${C.red}"/>`;
     }
     if (st > mt && st < dh) s += tag(250, 1260, 'SIRF MITTI', 46, { k: pop(st, mt), bg: '#5a3a1a' });
-    if (st > dh) s += text(820, 1300, 'DHAS GAYI!', 80 * pop(st, dh), C.red, { extra: 'transform="rotate(-6 820 1300)"' });
+    if (st > dh) s += text(800, 1290, 'DHAS GAYI!', 80 * pop(st, dh), C.red, { extra: 'transform="rotate(-6 800 1290)"' });
     return s;
   }
 
@@ -165,8 +165,8 @@
         const len = ease(k);
         s += `<line x1="${x0}" y1="${bedY + 20}" x2="${lerp(x0, x1, len)}" y2="${lerp(bedY + 20, GY + 120, len)}" stroke="#ffd23f" stroke-width="12" stroke-linecap="round" opacity="${k > 0 ? 1 : 0}"/>`;
       }
-      if (st > bd) s += `<path d="M${540 - 3 * 150},${GY + 160} L${540 + 3 * 150},${GY + 160}" stroke="#ffd23f" stroke-width="10" stroke-dasharray="20 14"/>` + text(540, GY + 230, '⟵ BADA AREA ⟶', 52, '#ffd23f', { stroke: 8 });
-      if (st > zm) s += tag(540, GY + 330, 'ZAMEEN SAFE ✓', 50, { k: pop(st, zm), bg: GREEN });
+      if (st > bd) s += `<path d="M${540 - 3 * 150},${GY + 150} L${540 + 3 * 150},${GY + 150}" stroke="#ffd23f" stroke-width="10" stroke-dasharray="20 14"/>` + text(540, GY + 215, '⟵ BADA AREA ⟶', 52, '#ffd23f', { stroke: 8 });
+      if (st > zm) s += tag(800, 570, 'ZAMEEN SAFE ✓', 44, { k: pop(st, zm), bg: GREEN });
     }
     if (mode === 'rain') {
       const nk = cue(shot, 'nikal', 1.9), kc = cue(shot, 'keechad', 4.1);
@@ -175,7 +175,7 @@
         const x = 280 + hash(i + 7) * 520 + Math.sin(ph * 20 + i) * 12, y = lerp(bedY - 20, GY + 180, ph);
         s += `<path d="M${x},${y - 18} Q${x + 14},${y + 4} ${x},${y + 12} Q${x - 14},${y + 4} ${x},${y - 18}Z" fill="#4da3ff" ${ink(3)}/>`;
       }
-      if (st > nk) s += `<path d="M150,${GY + 200} Q540,${GY + 260} 930,${GY + 200}" stroke="#4da3ff" stroke-width="18" fill="none" stroke-dasharray="30 18" stroke-dashoffset="${-st * 120}"/>`;
+      if (st > nk) s += `<path d="M150,${GY + 130} Q540,${GY + 190} 930,${GY + 130}" stroke="#4da3ff" stroke-width="18" fill="none" stroke-dasharray="30 18" stroke-dashoffset="${-st * 120}"/>`;
       if (st > nk) s += tag(540, 640, 'PAANI NIKAL GAYA ✓', 48, { k: pop(st, nk), bg: '#4da3ff' });
       if (st > kc) s += tag(540, 760, 'KEECHAD ✗', 48, { k: pop(st, kc), bg: C.red, rot: 3 });
     }

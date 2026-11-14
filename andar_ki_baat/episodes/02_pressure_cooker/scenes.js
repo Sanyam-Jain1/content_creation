@@ -111,8 +111,8 @@
     const wh = st > se - 0.2 && st < se + 2.2;
     const lift = wh ? 14 + Math.abs(Math.sin(st * 30)) * 10 : 0;
     s += cooker(700, 1020, 0.85, { t: st, lift, jet: wh ? 1 : 0, shake: wh ? 1.5 : 0 });
-    const P = person(Object.assign({}, MUMMY, { x: 250, y: 1440, s: 1.05, expr: st < se ? 'determined' : 'happy', armR: [95, 80], armL: [25, 10] }));
-    s += P.svg + bindi(P, 250, 1440, 1.05);
+    const P = person(Object.assign({}, MUMMY, { x: 250, y: 1400, s: 1.05, expr: st < se ? 'determined' : 'happy', armR: [95, 80], armL: [25, 10] }));
+    s += P.svg + bindi(P, 250, 1400, 1.05);
     // three fingers / the whistle count
     if (st < se) s += g(`translate(420,620) scale(${pop(st, 0.2)})`, `<rect x="-120" y="-70" width="240" height="140" rx="30" fill="#fff" ${ink(6)}/><path d="M-60,70 L-90,120 L-20,70Z" fill="#fff" ${ink(6)}/>` + text(0, 34, '3 SEETI', 54, '#e84a8a', { stroke: 0 }));
     if (wh) s += text(820, 640, 'SEETI!', 90 * pop(st, se - 0.2), '#fff', { extra: `transform="rotate(8 820 640)"` });
@@ -251,12 +251,12 @@
     const mad = st > en - 0.3;
     s += stove(760, 1090, 0.8, st);
     s += cooker(760, 1030, 0.75, { t: st, lift: mad ? 20 + Math.abs(Math.sin(st * 26)) * 16 : 6, jet: mad ? 1 : 0.4, shake: mad ? 3 : 0.6 });
-    const M = person(Object.assign({}, MUMMY, { x: 250, y: 1460, s: 1.0, expr: mad ? 'shock' : st > pt ? 'worried' : 'determined', armL: [40, 140], armR: [40, 140] }));
-    s += M.svg + bindi(M, 250, 1460, 1.0);
-    const Hh = person(Object.assign({}, HERO, { x: 580, y: 1500, s: 0.9, expr: mad ? 'worried' : 'happy', armL: [12, -55], armR: [12, -55] }));
+    const M = person(Object.assign({}, MUMMY, { x: 250, y: 1400, s: 1.0, expr: mad ? 'shock' : st > pt ? 'worried' : 'determined', armL: [40, 140], armR: [40, 140] }));
+    s += M.svg + bindi(M, 250, 1400, 1.0);
+    const Hh = person(Object.assign({}, HERO, { x: 580, y: 1410, s: 0.9, expr: mad ? 'worried' : 'happy', armL: [12, -55], armR: [12, -55] }));
     s += Hh.svg;
     // book in his hands
-    s += g('translate(580,1395) rotate(-4)', `<rect x="-110" y="-70" width="220" height="140" rx="10" fill="#4d7cfe" ${ink(7)}/><line x1="0" y1="-70" x2="0" y2="70" ${ink(5)}/>` + text(0, 14, 'PHYSICS', 38, '#fff', { stroke: 6 }));
+    s += g('translate(580,1305) rotate(-4)', `<rect x="-110" y="-70" width="220" height="140" rx="10" fill="#4d7cfe" ${ink(7)}/><line x1="0" y1="-70" x2="0" y2="70" ${ink(5)}/>` + text(0, 14, 'PHYSICS', 38, '#fff', { stroke: 6 }));
     if (st > ak && st < pt + 0.3) s += g(`translate(320,700) scale(${pop(st, ak)})`, `<rect x="-200" y="-70" width="400" height="140" rx="30" fill="#fff" ${ink(6)}/><path d="M-80,70 L-110,130 L-20,70Z" fill="#fff" ${ink(6)}/>` + text(0, 22, 'KITNI SEETI?', 56, '#e84a8a', { stroke: 0 }));
     if (mad) {
       for (let i = 0; i < 4; i++) {
